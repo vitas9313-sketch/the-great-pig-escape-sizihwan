@@ -2,12 +2,14 @@
 
 扮演保鑣，沿著西子灣的線索找回神豬。這版包含停車、訂雞排、PK 猴群和躲浪四關。
 
+[在瀏覽器試玩 V0.7](https://vitas9313-sketch.github.io/the-great-pig-escape-sizihwan/)
+
 ## 下載與離線遊玩
 
-1. 打開 [index.html](./index.html)，點 GitHub 檔案頁右上方的下載按鈕。
+1. 打開 [index.html 檔案頁](./index.html)，點右上方 **Download raw file**。也可下載整個專案再解壓縮。[下載 ZIP](https://github.com/vitas9313-sketch/the-great-pig-escape-sizihwan/archive/refs/heads/main.zip)
 2. 在電腦上雙擊下載的 HTML，用瀏覽器打開，選「開始遊戲」。
 
-單一 HTML 內含圖片、繁中字型、序幕影片、音樂和音效。下載後即可離線遊玩，遊戲免登入。
+單一 HTML 約 17 MB，內含圖片、繁中字型、序幕影片、音樂和音效。GitHub 檔案頁可能只顯示原始檔連結，仍可下載後離線遊玩，免登入。
 
 ## 操作與存檔
 
