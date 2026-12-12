@@ -1,6 +1,6 @@
-# 豬事不妙！西子灣奇遇記 V0.8.7
+# 豬事不妙！西子灣奇遇記 V0.8.8
 
-**[直接試玩 V0.8.7](https://vitas9313-sketch.github.io/the-great-pig-escape-sizihwan/)**
+**[直接試玩 V0.8.8](https://vitas9313-sketch.github.io/the-great-pig-escape-sizihwan/)**
 
 點開就能在瀏覽器玩，免登入、免下載。
 
@@ -18,3 +18,5 @@
 2. 在電腦上用瀏覽器開啟下載的 HTML，選「開始遊戲」。
 
 圖片、繁中字型、序幕影片、音樂及音效都在單一 HTML 內。
+
+海堤配樂以 NBrosowsky 提供的錄製木吉他單音重新編曲、剪接與混音。[取樣來源](https://github.com/nbrosowsky/tonejs-instruments/tree/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
