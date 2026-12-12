@@ -1,6 +1,6 @@
-# 豬事不妙！西子灣奇遇記 V0.8.8
+# 豬事不妙！西子灣奇遇記 V0.8.9
 
-**[直接試玩 V0.8.8](https://vitas9313-sketch.github.io/the-great-pig-escape-sizihwan/)**
+**[直接試玩 V0.8.9](https://vitas9313-sketch.github.io/the-great-pig-escape-sizihwan/)**
 
 點開就能在瀏覽器玩，免登入、免下載。
 
