@@ -793,6 +793,46 @@ background:radial-gradient(ellipse at 30% 70%,#fff9 0%,#fffd 12%,transparent 34%
  #stage[data-screen="home"] #homeDisclaimer{font-size:clamp(9px,min(1.85vw,2.7dvh),12px)}
 }
 
+
+/* Touch-phone landscape layout: preserve desktop and all game logic. */
+@media (max-height:600px) and (orientation:landscape) and (pointer:coarse) and (hover:none){
+  #game{width:100%;height:100dvh;max-width:none;grid-template-rows:auto minmax(0,1fr)}
+  #stage,#stage[data-dialogue],#stage[data-screen="clock"]{
+    width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;justify-self:stretch;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]){
+    --parking-side:clamp(180px,32%,285px);
+    display:grid;grid-template-columns:minmax(0,1fr) var(--parking-side);
+    grid-template-rows:auto minmax(0,1fr);gap:0;overflow:hidden;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) .heading{
+    grid-area:1/2;position:relative;inset:auto;z-index:3;padding:8px 12px 4px;background:#131f18;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) h1{font-size:clamp(17px,5.4dvh,27px);line-height:1.2}
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #backdrop{
+    inset:0 auto 0 0;width:calc(100% - var(--parking-side));height:100%;object-fit:contain;background:#131f18;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #shade{display:none}
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #media{
+    grid-area:1/1/3;position:relative;inset:auto;width:100%;height:100%;align-self:stretch;min-width:0;min-height:0;overflow:hidden;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="towClue"]) #media{
+    width:min(100%,calc(100cqh * 16 / 9));height:min(100%,calc((100cqw - var(--parking-side)) * 9 / 16));justify-self:center;align-self:center;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #extra{display:none}
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) .story{
+    grid-area:2/2;min-height:0;position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px 12px;background:#131f18;text-align:center;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #subtitle{
+    font-size:clamp(13px,4dvh,17px);line-height:1.5;letter-spacing:0;margin:0;width:100%;overflow-wrap:anywhere;
+  }
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;margin-top:auto}
+  #stage:is([data-screen="parking"],[data-screen="parked"],[data-screen="parkWait"],[data-screen="tow"],[data-screen="towClue"]) #actions button{min-height:44px;width:100%;padding:6px 8px;font-size:clamp(13px,3.8dvh,17px);white-space:normal}
+  #stage[data-screen="parked"] .heading #stageWarning{font-size:clamp(11px,3.2dvh,14px);line-height:1.35;margin:6px 0 0;padding:5px 6px;max-width:100%}
+  #stage[data-screen="parking"] .parking-target{font-size:clamp(13px,4.3dvh,20px);padding:.5em .8em;white-space:nowrap;min-height:44px}
+  #stage[data-screen="tow"] .tow-split{z-index:0}
+}
+
 </style>
 </head>
 <body>
@@ -885,7 +925,7 @@ background:radial-gradient(ellipse at 30% 70%,#fff9 0%,#fffd 12%,transparent 34%
   </div>
   <details class="about-credits">
     <summary>授權與署名</summary>
-    <p>部分插圖、前導影片、角色造型與主題旋律沿用<a href="https://github.com/vitas9313-sketch/the-great-pig-escape/tree/5659507c93d88f502376c6bc09ab0ef823d89e02" target="_blank" rel="noopener noreferrer">原作《豬事不妙！》V1-22</a>。新增配樂與音效由本專案用 Web Audio 製作。</p>
+    <p>部分插圖、前導影片、角色造型與主題旋律沿用原作《豬事不妙！》V1-22。新增配樂與音效由本專案用 Web Audio 製作。</p>
     <p>海堤木吉他單音錄音來自 Lawrence Fritts／University of Iowa Electronic Music Studios，由 Nicholaus P. Brosowsky 整理為 Tone.js Instruments 取樣。本作重新編曲、剪接與混音。<br><a href="https://theremin.music.uiowa.edu/MIS.html" target="_blank" rel="noopener noreferrer">原始錄音來源</a> · <a href="https://github.com/nbrosowsky/tonejs-instruments/blob/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/sample-source-info.txt" target="_blank" rel="noopener noreferrer">取樣來源清冊</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
     <p>Noto Sans CJK TC Bold © 2014–2021 Adobe。Noto Serif CJK TC Bold © 2017–2024 Adobe。霞鶩文楷 TC Bold Copyright 2024 The LXGW WenKai Project Authors。<br><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener noreferrer">SIL OFL 1.1</a></p>
   </details>
